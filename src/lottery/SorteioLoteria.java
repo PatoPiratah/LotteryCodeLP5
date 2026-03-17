@@ -7,7 +7,6 @@ import java.util.Random;
 public class SorteioLoteria {
 
     private static final int TAMANHO_SORTEIO = 6;
-
     private final Random random;
 
     public SorteioLoteria(Random random) {
