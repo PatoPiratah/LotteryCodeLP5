@@ -17,17 +17,17 @@ public class JogoLoteria {
         this.premio = premio1;
     }
 
-    public double jogar(List<Integer> numerosSelecionados, double prizePool) {
+    public double jogar(List<Integer> numerosSelecionados, double premioTotal) {
         BilheteLoteria bilhete = new BilheteLoteria(numerosSelecionados);
         List<Integer> numerosSorteados = sorteador.sortear();
         int acertos = contarAcertos(bilhete.getNumerosSelecionados(), numerosSorteados);
-        return premio.calcularPremio(acertos, prizePool);
+        return premio.calcularPremio(acertos, premioTotal);
     }
 
-    public int contarAcertos(List<Integer> chosen, List<Integer> drawn) {
+    public int contarAcertos(List<Integer> selecionados, List<Integer> sorteados) {
         int acertos = 0;
-        for (Integer number : chosen) {
-            if (drawn.contains(number)) {
+        for (Integer numero : selecionados) {
+            if (sorteados.contains(numero)) {
                 acertos++;
             }
         }

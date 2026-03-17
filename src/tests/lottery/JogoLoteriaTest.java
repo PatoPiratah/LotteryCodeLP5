@@ -41,10 +41,10 @@ class JogoLoteriaTest {
     @Test
     void cincoAcertos() {
         List<Integer> cincoAcertos = BilheteNAcertos(5);
-        double result = new JogoLoteria(
+        double resultado = new JogoLoteria(
             new SorteioLoteria(new Random(SEED)), new Premiacao()
         ).jogar(cincoAcertos, VALOR_PREMIO);
-        assertEquals(VALOR_PREMIO * 0.20, result, DELTA);
+        assertEquals(VALOR_PREMIO * 0.20, resultado, DELTA);
     }
 
     @Test
